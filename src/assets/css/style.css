@@ -500,13 +500,28 @@ section {
   flex-shrink: 0;
 }
 
+/* スマホ：年度バーをロゴ行の下に全幅の2段目として表示する（ラベルも表示） */
 @media (max-width: 640px) {
-  .fiscal-progress {
-    margin-inline: 0.75rem;
+  .site-header {
+    height: auto;
+    min-height: var(--header-height);
+    padding-block: 0.6rem;
   }
 
-  .fiscal-progress-label {
-    display: none;
+  .site-header .container {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .fiscal-progress {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .fiscal-progress-track {
+    height: 10px;
   }
 }
 
@@ -514,61 +529,6 @@ section {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-
-/* ---- Upcoming / under-construction button (e.g. header "退室メール") ----
-   Vivid orange so it reads as a real button (matching the mock-up), with
-   a small "Upcoming" badge marking it as not yet wired up. --btn-orange-bg
-   is fixed (not theme-reactive) — see token comment in :root. */
-.btn-upcoming {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.6em 1em;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: var(--btn-orange-bg);
-  color: var(--btn-orange-text);
-  font-weight: 600;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  cursor: not-allowed;
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-upcoming svg {
-  width: 16px;
-  height: 16px;
-}
-
-.btn-upcoming:hover {
-  background: var(--btn-orange-bg-hover);
-  color: var(--btn-orange-text);
-  transform: none;
-  text-decoration: none;
-}
-
-.upcoming-badge {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.15em 0.55em;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
-@media (max-width: 640px) {
-  /* スマホでもラベルは読めるサイズを維持し、バッジだけ省略して幅を節約 */
-  .btn-upcoming {
-    padding: 0.65em 0.9em;
-    font-size: 0.85rem;
-  }
-
-  .btn-upcoming .upcoming-badge {
-    display: none;
-  }
 }
 
 .icon-btn {
@@ -1618,128 +1578,6 @@ section {
 
 .mt-lg {
   margin-top: 2.5rem;
-}
-
-/* ---- Mail confirmation modal (退室メール・仮実装) ------------------------
-   Opened by #mail-open-btn; wiring lives in initMailModal() in script.js. */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: rgba(8, 12, 22, 0.62);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-
-.modal-backdrop[hidden] {
-  display: none;
-}
-
-.modal {
-  width: 100%;
-  max-width: 440px;
-  max-height: calc(100vh - 3rem);
-  overflow-y: auto;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: 1.75rem;
-}
-
-.modal h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: 1.2rem;
-  margin-bottom: 0.4em;
-}
-
-.modal h2 svg {
-  width: 20px;
-  height: 20px;
-  color: var(--btn-orange-bg);
-}
-
-.modal-desc {
-  font-size: 0.9rem;
-  margin-bottom: 0.9em;
-}
-
-/* Scrollable sender list */
-.mail-member-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  max-height: 200px;
-  overflow-y: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 0.5rem;
-  background: var(--color-bg-subtle);
-}
-
-.mail-member {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.55em 0.75em;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-size: 0.95rem;
-  color: var(--color-text);
-  transition: background-color var(--transition-fast);
-}
-
-.mail-member:hover {
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-}
-
-.mail-member input {
-  accent-color: var(--btn-blue-bg);
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.mail-member:has(input:checked) {
-  background: color-mix(in srgb, var(--btn-blue-bg) 14%, transparent);
-  font-weight: 700;
-}
-
-.modal-confirm {
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 1.1em 0 0.75em;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.modal-actions .btn {
-  flex: 1;
-  justify-content: center;
-}
-
-.modal-note {
-  margin: 1em 0 0;
-  font-size: 0.78rem;
-  color: var(--color-text-faint);
-}
-
-.modal-note.is-success {
-  color: #1d7a43;
-  font-weight: 700;
-}
-
-:root[data-theme="dark"] .modal-note.is-success {
-  color: #63d493;
 }
 
 /* ---- Minimal page footnote (bottom-right note) ------------------------- */

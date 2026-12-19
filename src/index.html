@@ -90,23 +90,6 @@
       </div>
 
       <div class="header-actions">
-        <!-- ============================================================
-             【仮実装】退室メール（オレンジ = Upcoming の目印）
-             クリックすると送信確認モーダル（ページ下部の #mail-modal）が
-             開きます。現在はモック（仮）で、実際のメールは送信されません。
-             実配信の実装が完了したら Upcoming バッジを外してください。
-        ============================================================ -->
-        <button
-          type="button"
-          class="btn btn-upcoming"
-          id="mail-open-btn"
-          title="退室メールを送信する（仮実装）"
-        >
-          <i data-lucide="mail"></i>
-          退室メール
-          <span class="upcoming-badge">Upcoming</span>
-        </button>
-
         <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="ダークモードの切り替え">
           <i data-lucide="sun" class="icon-sun"></i>
           <i data-lucide="moon" class="icon-moon"></i>
@@ -726,65 +709,5 @@
     </div>
   </footer>
 
-  <!-- ================= 退室メール送信モーダル（仮実装） =================
-       ヘッダーの「退室メール」ボタンで開きます。
-       ・送信者リストに人を足したい場合は、下の <label class="mail-member">
-         ブロックを1個コピーして value と表示名を書き換えるだけでOK。
-       ・現在はモックのため「はい（送信）」を押しても実際のメールは
-         送信されません（送信したことにする確認表示のみ）。
-  ============================================================= -->
-  <div class="modal-backdrop" id="mail-modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mail-modal-title">
-      <h2 id="mail-modal-title">
-        <i data-lucide="mail"></i>
-        退室メールを送信
-      </h2>
-
-      <p class="modal-desc">送信者として使うメンバーを選んでください。</p>
-
-      <!-- 送信者選択（スクロール可能なリスト） -->
-      <div class="mail-member-list" role="radiogroup" aria-label="送信者を選択">
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="yahagi" />
-          <span>矢作（先生）</span>
-        </label>
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="shoichi" checked />
-          <span>shoichi</span>
-        </label>
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="chiba" />
-          <span>chiba</span>
-        </label>
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="miwa" />
-          <span>miwa</span>
-        </label>
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="member5" />
-          <span>メンバー5（仮）</span>
-        </label>
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="member6" />
-          <span>メンバー6（仮）</span>
-        </label>
-        <label class="mail-member">
-          <input type="radio" name="mail-sender" value="member7" />
-          <span>メンバー7（仮）</span>
-        </label>
-      </div>
-
-      <p class="modal-confirm">本当に送信しますか？</p>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="mail-send-btn">はい（送信）</button>
-        <button type="button" class="btn btn-outline" id="mail-cancel-btn">キャンセル</button>
-      </div>
-
-      <p class="modal-note" id="mail-result" aria-live="polite">
-        ※現在は仮実装です。実際のメールはまだ送信されません。
-      </p>
-    </div>
-  </div>
 </body>
 </html>

@@ -192,77 +192,9 @@
     });
   }
 
-  /* ---- 退室メール確認モーダル（仮実装） --------------------------------------
-   * 「退室メール」→ 背景が暗くなりモーダル表示 → 送信者を選択 →
-   * はい／キャンセル。現在はモックで、実際のメールは送信しない。
-   * ------------------------------------------------------------------------ */
-  function initMailModal() {
-    var openBtn = document.getElementById("mail-open-btn");
-    var modal = document.getElementById("mail-modal");
-    if (!openBtn || !modal) return;
-
-    var sendBtn = document.getElementById("mail-send-btn");
-    var cancelBtn = document.getElementById("mail-cancel-btn");
-    var result = document.getElementById("mail-result");
-    var defaultNote = result ? result.textContent : "";
-
-    function openModal() {
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-      if (result) {
-        result.textContent = defaultNote;
-        result.classList.remove("is-success");
-      }
-      var checked = modal.querySelector("input[name='mail-sender']:checked");
-      if (checked) checked.focus();
-    }
-
-    function closeModal() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-      openBtn.focus();
-    }
-
-    openBtn.addEventListener("click", openModal);
-    cancelBtn.addEventListener("click", closeModal);
-
-    /* 背景（モーダル外）クリックで閉じる */
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) closeModal();
-    });
-
-    window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
-    });
-
-    sendBtn.addEventListener("click", function () {
-      var checked = modal.querySelector("input[name='mail-sender']:checked");
-      var senderName = checked
-        ? checked.parentElement.querySelector("span").textContent
-        : "（未選択）";
-      var today = new Date();
-      var dateStr =
-        today.getFullYear() + "/" +
-        String(today.getMonth() + 1).padStart(2, "0") + "/" +
-        String(today.getDate()).padStart(2, "0");
-
-      /* --- 仮実装ここから ---------------------------------------------
-         実配信にする場合はここを API 呼び出し（例: Vercel Functions 経由で
-         Gmail API / メール送信サービスを叩く）に置き換える。 */
-      if (result) {
-        result.textContent =
-          "（仮）" + dateStr + " 付の退室メールを「" + senderName +
-          "」として送信しました。※実際のメールはまだ送信されていません。";
-        result.classList.add("is-success");
-      }
-      /* --- 仮実装ここまで --------------------------------------------- */
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
     renderFiscalProgress();
     initPhotoSlots();
-    initMailModal();
 
     document.querySelectorAll(".theme-toggle").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(currentTheme() === "dark"));
