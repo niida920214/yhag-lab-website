@@ -1012,14 +1012,29 @@ section {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* 「翔一の作品」枠だけ濃い青緑。小さい文字は読めるように少し明るくする */
+/* 「翔一の作品」枠：上の線だけ濃い青緑（他の横長枠は金色） */
 #tools-shoichi {
-  background: #03596e;
+  border-top-color: #03596e;
 }
 
-#tools-shoichi .tool-btn-author,
-#tools-shoichi .tool-btn-updated {
-  color: rgba(255, 255, 255, 0.85);
+/* 見出しの横に聖商事・聖技研のロゴ。狭い画面では見出しの下に折り返す */
+#tools-shoichi h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+/* ロゴの色（濃い青緑）を変えずに暗い枠の上で読めるよう、白い地に載せる */
+.kiyo-logo {
+  width: auto;
+  height: 46px;
+  max-width: 100%;
+  box-sizing: border-box;
+  object-fit: contain;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
 }
 
 /* ---- Hero -------------------------------------------------------------*/
