@@ -95,6 +95,15 @@
           <i data-lucide="moon" class="icon-moon"></i>
         </button>
       </div>
+
+      <!-- 枠へのジャンプボタン（縦1列になる狭い画面だけ表示。並びは画面の枠の順）
+           枠を増やしたら、枠に id を付けてここに <a> を1行足してください。 -->
+      <nav class="section-jump" aria-label="ツールの枠へ移動">
+        <a href="#tools-lab">研究室</a>
+        <a href="#tools-experiment">実験</a>
+        <a href="#tools-education">教育</a>
+        <a href="#tools-play">お遊び</a>
+      </nav>
     </div>
   </header>
 
@@ -166,7 +175,7 @@
         <h2 id="tool-sections-heading" class="visually-hidden">ツールカテゴリ一覧</h2>
 
         <!-- ============ 研究室ツール（全カラムの上の横長枠・研究室で重要なサイト） ============ -->
-        <div class="tool-column tool-column--dark tool-column--wide">
+        <div class="tool-column tool-column--dark tool-column--wide" id="tools-lab">
           <h3>研究室ツール</h3>
           <div class="tool-btn-list tool-btn-list--row">
               <!-- Button Start：LMG（外部リンク：lab-lmg.vercel.app） -->
@@ -257,7 +266,7 @@
 
         <div class="tool-columns">
           <!-- ============ 左カラム：お遊び（Upcoming） ============ -->
-          <div class="tool-column">
+          <div class="tool-column" id="tools-play">
             <h3>お遊び</h3>
             <div class="tool-btn-list">
               <!-- Button Start：SITRコメントページ（外部リンク：sit-r-review.vercel.app） -->
@@ -499,7 +508,7 @@
           </div>
 
           <!-- ============ 中央カラム：教育ツール ============ -->
-          <div class="tool-column tool-column--dark">
+          <div class="tool-column tool-column--dark" id="tools-education">
             <h3>教育ツール</h3>
             <div class="tool-btn-list">
               <!-- Button Start：用語集（外部リンク：lab-yogo.vercel.app） -->
@@ -624,7 +633,7 @@
           </div>
 
           <!-- ============ 右カラム：実験ツール ============ -->
-          <div class="tool-column tool-column--dark">
+          <div class="tool-column tool-column--dark" id="tools-experiment">
             <h3>実験ツール</h3>
             <div class="tool-btn-list">
               <!-- Button Start：同軸ノズル Ri・Re 計算（tools/同軸ノズル_Ri_Re計算ツール.html） -->
