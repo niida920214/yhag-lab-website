@@ -1012,6 +1012,16 @@ section {
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* 「翔一の作品」枠だけ濃い青緑。小さい文字は読めるように少し明るくする */
+#tools-shoichi {
+  background: #03596e;
+}
+
+#tools-shoichi .tool-btn-author,
+#tools-shoichi .tool-btn-updated {
+  color: rgba(255, 255, 255, 0.85);
+}
+
 /* ---- Hero -------------------------------------------------------------*/
 .hero {
   position: relative;
